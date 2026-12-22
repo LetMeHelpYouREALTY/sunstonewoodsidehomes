@@ -2,10 +2,10 @@ import Image from 'next/image'
 
 import { CalendlyCta } from '@/components/calendly-cta'
 import { AgentCredit, Answer, Eyebrow, LogoLine } from '@/components/editorial'
-import { DeferredRender } from '@/components/deferred-render'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeroImage } from '@/components/page-media'
 import { RealScoutAfterHero } from '@/components/realscout-office'
+import { marketCallUrl } from '@/lib/calendly'
 import { pageMeta } from '@/lib/metadata'
 import {
   AGENT_NAME,
@@ -21,14 +21,11 @@ import { buildBreadcrumbList, buildWebPage } from '@/lib/structured-data'
 
 const contactTitle = 'Contact Dr. Jan Duffy | Sunstone Woodside'
 const contactDescription =
-  'Call Dr. Jan Duffy at (702) 766-7950 for Capella at Sunstone in Las Vegas 89143. Book Calendly — no forms. Office address 10249 Celestial Pole St.'
+  'Call Dr. Jan Duffy at (702) 766-7950 for Capella at Sunstone in Las Vegas 89143. Book Calendly — no forms.'
 
-const MAP_EMBED_URL =
-  'https://maps.google.com/maps?q=10249%20Celestial%20Pole%20St%20Las%20Vegas%2C%20NV%2089143&output=embed'
-const MAP_DIRECTIONS_URL =
-  'https://www.google.com/maps/dir/?api=1&destination=10249+Celestial+Pole+St+Las+Vegas+NV+89143'
+const BOOK_CALL_URL = marketCallUrl('contact-book-a-call')
 const REVIEWS_URL =
-  'https://www.google.com/maps/search/?api=1&query=10249+Celestial+Pole+St+Las+Vegas+NV+89143'
+  'https://www.google.com/maps/search/?api=1&query=Dr.+Jan+Duffy+Berkshire+Hathaway+HomeServices+Nevada+Properties'
 
 export const metadata = pageMeta({
   title: contactTitle,
@@ -57,7 +54,7 @@ export default function ContactPage() {
         </h1>
         <LogoLine />
         <Answer>
-          {`Call ${CONTACT_PHONE} for a Capella tour or a Sunstone home valuation. The published community address is ${CONTACT_ADDRESS}. Woodside’s Capella sales office sits at ${SALES_OFFICE_ADDRESS}. Book on Calendly — this site does not use contact forms.`}
+          {`Call ${CONTACT_PHONE} for a Capella tour or a Sunstone home valuation. Woodside’s Capella sales office sits at ${SALES_OFFICE_ADDRESS}. Book on Calendly — this site does not use contact forms.`}
         </Answer>
         <AgentCredit />
         <PageHeroImage imageKey="contact" priority />
@@ -83,7 +80,7 @@ export default function ContactPage() {
             height={96}
             className="h-24 w-24 rounded-full"
           />
-          <h2 className="font-heading text-3xl">Map and hours</h2>
+          <h2 className="font-heading text-3xl">Hours and booking</h2>
           <AgentCredit />
           <p>
             <a href={CONTACT_PHONE_LINK}>{CONTACT_PHONE}</a>
@@ -103,24 +100,18 @@ export default function ContactPage() {
             <a className="btn" href={CONTACT_PHONE_LINK}>
               Call
             </a>
-            <a className="btn-line" href={MAP_DIRECTIONS_URL}>
-              Directions
+            <a
+              className="btn-line"
+              href={BOOK_CALL_URL}
+              target="_blank"
+              rel="noopener"
+            >
+              Book a call
             </a>
             <a className="btn-line" href={REVIEWS_URL}>
               View Google Reviews
             </a>
           </div>
-          <DeferredRender
-            fallback={<div className="h-64 border border-border bg-muted" />}
-          >
-            <iframe
-              title="Map to 10249 Celestial Pole St, Las Vegas"
-              src={MAP_EMBED_URL}
-              className="h-64 w-full border border-border"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </DeferredRender>
         </div>
       </section>
     </div>

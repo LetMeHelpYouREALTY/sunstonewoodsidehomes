@@ -43,7 +43,6 @@ export type BreadcrumbItem = {
 
 const postalAddress = {
   '@type': 'PostalAddress',
-  streetAddress: '10249 Celestial Pole St',
   addressLocality: 'Las Vegas',
   addressRegion: 'NV',
   postalCode: AREA_ZIP,
@@ -293,14 +292,17 @@ export const entityGraphJsonLd = {
       logo: `${SITE_URL}/images/about/dr-jan-duffy.webp`,
       telephone: CONTACT_PHONE,
       email: CONTACT_EMAIL,
-      address: postalAddress,
-      geo,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Las Vegas',
+        addressRegion: 'NV',
+        addressCountry: 'US',
+      },
       areaServed,
       parentOrganization: { '@id': ORG_ID },
       employee: { '@id': PERSON_ID },
       openingHoursSpecification,
       priceRange: `${CAPELLA_PRICE_LOW}–${CAPELLA_PRICE_HIGH}`,
-      hasMap: 'https://www.google.com/maps/search/?api=1&query=10249+Celestial+Pole+St+Las+Vegas+NV+89143',
     },
   ],
 }

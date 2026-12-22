@@ -74,7 +74,7 @@ export default function SiteFooter() {
           </a>
           <p>{CONTACT_ADDRESS}</p>
           <p>
-            <Link href="/contact">Map, hours, and booking</Link>
+            <Link href="/contact">Hours and booking</Link>
           </p>
         </div>
         <ul className="space-y-2 text-sm">

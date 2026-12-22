@@ -9,7 +9,6 @@ import {
   AGENT_CREDENTIAL,
   AGENT_NAME,
   AGENT_PORTRAIT,
-  CONTACT_ADDRESS,
   CONTACT_PHONE_LINK,
   SALES_OFFICE_ADDRESS,
 } from '@/lib/site'
@@ -64,7 +63,7 @@ export default function AboutPage() {
           </h1>
           <LogoLine />
           <Answer>
-            {`${AGENT_NAME} is a Las Vegas ${AGENT_CREDENTIAL} with 35 years in Las Vegas. She works Capella at Sunstone and Sunstone Woodside Homes in Las Vegas 89143. This page does not publish a sales total. The published address is ${CONTACT_ADDRESS}. Book Calendly for a valuation or tour.`}
+            {`${AGENT_NAME} is a Las Vegas ${AGENT_CREDENTIAL} with 35 years in Las Vegas. She works Capella at Sunstone and Sunstone Woodside Homes in Las Vegas 89143. This page does not publish a sales total. Book Calendly for a valuation or tour.`}
           </Answer>
           <AgentCredit />
         </div>
