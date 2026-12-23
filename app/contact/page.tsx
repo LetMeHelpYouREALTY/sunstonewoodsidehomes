@@ -24,8 +24,6 @@ const contactDescription =
   'Call Dr. Jan Duffy at (702) 766-7950 for Capella at Sunstone in Las Vegas 89143. Book Calendly — no forms.'
 
 const BOOK_CALL_URL = marketCallUrl('contact-book-a-call')
-const REVIEWS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Dr.+Jan+Duffy+Berkshire+Hathaway+HomeServices+Nevada+Properties'
 
 export const metadata = pageMeta({
   title: contactTitle,
@@ -107,9 +105,6 @@ export default function ContactPage() {
               rel="noopener"
             >
               Book a call
-            </a>
-            <a className="btn-line" href={REVIEWS_URL}>
-              View Google Reviews
             </a>
           </div>
         </div>
